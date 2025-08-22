@@ -18,12 +18,14 @@ public class SecurityConfiguration {
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http)
             throws Exception {
-        http.authorizeHttpRequests(requests -> requests
-                .requestMatchers("/create", "/edit/**").hasAuthority("ADMIN")
-                .requestMatchers(HttpMethod.POST, "/**").hasAuthority("ADMIN")
-                .requestMatchers("/ingredients", "ingredients/**").hasAuthority("ADMIN")
-                .requestMatchers("/new-specialOffer", "/specialOffers/**").hasAuthority("ADMIN")
-                .requestMatchers("/**").hasAnyAuthority("USER", "ADMIN"))
+        http
+                .csrf(csrf -> csrf.disable())
+                .authorizeHttpRequests(requests -> requests
+                        .requestMatchers("/create", "/edit/**").hasAuthority("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/**").hasAuthority("ADMIN")
+                        .requestMatchers("/ingredients", "ingredients/**").hasAuthority("ADMIN")
+                        .requestMatchers("/new-specialOffer", "/specialOffers/**").hasAuthority("ADMIN")
+                        .requestMatchers("/**").hasAnyAuthority("USER", "ADMIN"))
                 .formLogin(Customizer.withDefaults());
         return http.build();
     }
